@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>سر المندوس المفقود</title>
+<style>
+@font-face{font-family:"Baloo";src:url(font/noto-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Baloo";src:url(font/noto-sans-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700}
+:root{--mar:#6f1926;--gold:#c9a14a;--cream:#fbf5ec;--ink:#3b2412}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ef;font-family:"Baloo",system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+#bar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--cream);border-bottom:3px solid var(--gold);z-index:30}
+#bar h1{font-size:16px;margin:0;color:var(--mar);flex:none}
+#bag{flex:1;display:flex;gap:5px;justify-content:center;align-items:center;min-width:0}
+#bag .slot{width:38px;height:38px;border-radius:10px;border:2px dashed #c9a14a;background:#fff8ea;display:grid;place-items:center;overflow:hidden}
+#bag .slot img{width:34px;height:34px;object-fit:contain}
+#bag .slot.full{border-style:solid;animation:pop .5s}
+.ib{width:40px;height:40px;border-radius:12px;border:2px solid var(--mar);background:#fff;color:var(--mar);font-size:18px;display:grid;place-items:center;flex:none;text-decoration:none}
+#view{position:fixed;top:54px;left:0;right:0;bottom:0;overflow:hidden;background:rgb(49,173,252)}
+#stage{position:absolute;left:0;bottom:0;width:100%;overflow:hidden}
+#sky{position:absolute;left:0;bottom:0;height:720px;background:url(adv/bg_sky.webp) repeat-x;background-size:auto 720px;transform-origin:left bottom}
+#world{position:absolute;left:0;bottom:0;width:3600px;height:720px;transform-origin:left bottom}
+#ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#e2c38c,#cfa86c);border-top:4px solid #c79c5e}
+.o{position:absolute;bottom:100px}
+.o img{display:block;width:100%;pointer-events:none}
+.it{cursor:pointer}
+.it.near{filter:drop-shadow(0 0 10px #ffd86b) drop-shadow(0 0 4px #fff)}
+.ch{position:absolute;bottom:92px;height:250px;width:130px;transition:none;pointer-events:none}
+.ch img{height:100%;width:auto;position:absolute;bottom:0;left:50%;transform:translateX(-50%);visibility:hidden}.ch img.on{visibility:visible}.ch .bub{visibility:visible}
+
+.ch.flip img{transform:translateX(-50%) scaleX(-1)}
+.bub{position:absolute;bottom:258px;left:50%;transform:translateX(-50%);width:max-content;max-width:330px;background:#fff;border:3px solid var(--mar);border-radius:18px;padding:8px 14px;font-size:22px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 4px 0 #0002;animation:pop .3s}
+.bub:after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:var(--mar);border-bottom:0}
+.mk{position:absolute;width:90px;height:90px;cursor:pointer;animation:glow 1.2s infinite alternate;z-index:4}
+.mk img{width:100%}
+#goat{transition:left 2.2s cubic-bezier(.3,.8,.4,1)}
+#goat.run img{animation:bob .2s infinite alternate;transform:scaleX(-1)}
+#sack{touch-action:none;z-index:5}
+#sack.drag{cursor:grab}
+#timer{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--mar);color:#fff;font-weight:700;font-size:20px;border-radius:14px;padding:4px 16px;z-index:25;display:none}
+#ctl{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;z-index:20;pointer-events:none}
+#ctl button{pointer-events:auto}
+.arw{width:70px;height:70px;border-radius:50%;border:3px solid var(--mar);background:#fffc;font-size:32px;color:var(--mar);font-weight:700}
+.arw:active{background:var(--gold)}
+#act{min-width:120px;height:62px;border-radius:30px;border:3px solid var(--mar);background:var(--gold);color:#fff;font-size:20px;font-weight:700;padding:0 18px;visibility:hidden;text-shadow:0 1px 2px #0005}
+#act.on{visibility:visible;animation:pop .3s}
+.ov{position:fixed;inset:0;background:#2a120bcc;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.ov.on{display:flex}
+.card{background:var(--cream);border:4px solid var(--gold);border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px 18px;text-align:center;animation:pop .35s}
+.card h2{color:var(--mar);margin:4px 0 8px;font-size:24px}
+.card p{font-size:17px;line-height:1.8;margin:6px 0}
+.card .note{background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:10px;font-size:18px;font-weight:700;color:var(--mar)}
+.card img.wp{width:150px;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#f1e5cf}
+.card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;background:var(--mar);color:#fff;border-radius:24px;padding:10px 22px;font-weight:700;font-size:17px}
+.btn.alt{background:#fff;color:var(--mar);border:2px solid var(--mar)}
+.how{text-align:start;font-size:15px;background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0}
+.how ol{margin:2px 0;padding-inline-start:20px}
+.wd{font-size:30px;font-weight:700;color:var(--mar)}
+.lock{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.lock button{width:84px;height:84px;border-radius:16px;border:4px solid var(--gold);background:#5a3418;padding:4px}
+.lock button img{width:100%;height:100%}
+.lock.bad{animation:shake .4s}
+.clue{display:flex;gap:8px;justify-content:center}.clue img{width:56px}
+.learned{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.learned span{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:2px 12px;font-weight:700}
+@keyframes bob{from{margin-bottom:0}to{margin-bottom:8px}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bub{animation:none}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #fff)}to{filter:drop-shadow(0 0 16px #ffd86b)}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@media (hover:hover) and (pointer:fine){#ctl .arw{display:none}}
+</style>
+</head>
+<body>
+<div id="bar">
+ <a class="ib" href="index.html#challenge" title="رجوع للمنصة">→</a>
+ <h1>سر المندوس المفقود</h1>
+ <div id="bag" title="حقيبة المقتنيات"></div>
+ <button class="ib" id="snd" title="الصوت">🔊</button>
+ <button class="ib" id="rst" title="إعادة المرحلة">↻</button>
+</div>
+<div id="view"><div id="stage"><div id="sky"></div><div id="world"><div id="ground"></div></div></div></div>
+<div id="timer"></div>
+<div id="ctl"><button class="arw" id="goR" aria-label="يمين">▶</button><button id="act">افحص ✋</button><button class="arw" id="goL" aria-label="يسار">◀</button></div>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+
+<script>
+/* ===== سر المندوس المفقود: المرحلة الأولى «الفريج الغامض» =====
+ كل الصور ملفات مستقلة في مجلد adv/ (صور مؤقتة). لاستبدال صورة: ضع ملفاً بنفس الاسم.
+ الشخصيات من img/ch/ (أحمد وحصة).
+ الألفاظ تُقرأ من words.json (المعنى والصورة والصوت). */
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WW=3600,WH=720;
+const KEY='mandoosAdv';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const fresh=()=>({marks:[],win:false,sack:false,goat:false,door:false,map:false,done:false,words:[],intro:false,snd:S&&S.snd!==false});
+if(!S.marks)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- الألفاظ والصوت ---------- */
+let WORDS=[];const AUD={};
+fetch('words.json').then(r=>r.json()).then(d=>WORDS=d).catch(()=>{});
+const wordOf=w=>WORDS.find(x=>x.w===w);
+function playWord(au){if(!au||!S.snd)return;const[g,k]=au.split('|');
+ const go=d=>{try{new Audio('data:audio/mpeg;base64,'+d[k]).play().catch(()=>{})}catch(e){}};
+ if(AUD[g])go(AUD[g]);else fetch('au/'+g+'.json').then(r=>r.json()).then(d=>{AUD[g]=d;go(d)}).catch(()=>{})}
+let AC=null;
+function tone(seq,type,vol){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime;
+ seq.forEach(([f,st,du])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(vol||.35,t0+st+.02);g.gain.exponentialRampToValueAtTime(.001,t0+st+du);o.connect(g).connect(AC.destination);o.start(t0+st);o.stop(t0+st+du+.05)})}catch(e){}}
+const FX={
+ find:()=>tone([[784,0,.2],[988,.1,.25],[1319,.2,.5]]),
+ open:()=>tone([[220,0,.15],[330,.08,.2],[440,.16,.35]],'square',.12),
+ bad:()=>tone([[300,0,.2],[220,.15,.35]],'sine',.3),
+ win:()=>tone([[523,0,.25],[659,.18,.25],[784,.36,.25],[1047,.54,.7],[1319,.8,.9]]),
+ tick:()=>tone([[1200,0,.05]],'square',.05)};
+
+/* ---------- العالم ---------- */
+const world=$('world');
+function put(id,src,x,w,opt={}){const d=document.createElement('div');d.className='o'+(opt.it?' it':'');d.id=id;d.style.left=(x-w/2)+'px';d.style.width=w+'px';if(opt.b!=null)d.style.bottom=opt.b+'px';if(opt.z)d.style.zIndex=opt.z;
+ d.innerHTML='<img src="'+src+'" alt="">';world.appendChild(d);return d}
+/* المشهد من اليمين إلى اليسار: البداية عند x=3350 والنهاية عند الدروازة x=420 */
+put('h1','adv/house_c.webp',3330,520);
+put('palm1','adv/palm.webp',3020,240);
+put('hA','adv/house_a.webp',2720,620);
+const win=put('win','adv/dareesha_closed.webp',2525,130,{it:1,b:255,z:3});
+put('wall','adv/wall.webp',2080,520);
+const sack=put('sack','adv/yooniya.webp',2040,140,{it:1,b:100,z:5});
+put('palm2','adv/palm.webp',1720,230);
+const goat=put('goat','adv/goat.webp',1560,200,{it:1,b:100,z:6});
+put('hB','adv/house_b.webp',1080,560);
+put('palm3','adv/palm.webp',760,220);
+const door=put('door','adv/darwaz_closed.webp',420,380,{it:1});
+const mapEl=put('map','adv/map.webp',420,190,{it:1,b:140,z:2});mapEl.style.display='none';
+
+/* علامات مخفية */
+function mark(n,x,b,parent){const m=document.createElement('div');m.className='mk';m.id='mk'+n;m.style.left=(x-45)+'px';m.style.bottom=b+'px';m.innerHTML='<img src="adv/mark_'+n+'.png" alt="">';m.style.display='none';world.appendChild(m);return m}
+const mk1=mark(1,2525,280),mk2=mark(2,2040,160),mk3=mark(3,1560,250);
+[mk1,mk2,mk3].forEach((m,i)=>m.onclick=e=>{e.stopPropagation();if(Math.abs(P.x-parseFloat(m.style.left)-45)<260)takeMark(i+1);else walkTo(parseFloat(m.style.left)+45)});
+
+/* الشخصيات */
+function chr(id,src){const d=document.createElement('div');d.className='ch';d.id=id;d.innerHTML='<img src="'+src+'" alt="">';world.appendChild(d);return d}
+const FR={ahm:[1,2,3,4].map(i=>'adv/ahmed_walk'+i+'.webp'),hes:[1,2,3,4].map(i=>'adv/hessa_walk'+i+'.webp')};
+Object.values(FR).flat().forEach(src=>{const i=new Image();i.src=src});
+const hes=chr('hes',FR.hes[3]),ahm=chr('ahm',FR.ahm[3]);
+const anim={ahm:{t:0,f:3},hes:{t:0,f:3}};
+/* كل شخصية فيها ٤ صور فوق بعض، وتظهر وحدة حسب المسافة اللي مشتها (خطوة كل STEP بكسل) */
+const STEP=48;
+FR.ahm.slice(0,3).concat([]).forEach((s,i)=>{const im=document.createElement('img');im.src=s;im.alt='';ahm.insertBefore(im,ahm.firstChild)});
+FR.hes.slice(0,3).forEach((s,i)=>{const im=document.createElement('img');im.src=s;im.alt='';hes.insertBefore(im,hes.firstChild)});
+function frames(el,k){return FR[k].map(src=>[...el.querySelectorAll('img')].find(i=>i.getAttribute('src')===src))}
+const FI={ahm:frames(ahm,'ahm'),hes:frames(hes,'hes')};
+function step(el,k,dist){const a=anim[k];if(dist>0){a.t+=dist;if(a.t>=STEP){a.t-=STEP;a.f=(a.f+1)%4}}else{a.f=3;a.t=0}
+ FI[k].forEach((im,i)=>im.classList.toggle('on',i===a.f))}
+hes.style.zIndex=7;ahm.style.zIndex=8;
+const P={x:3350,v:0,dir:-1,tx:null},H={x:3460};
+let block=560; /* الدروازة تسد الطريق لين تنفتح */
+
+/* ---------- الكلام ---------- */
+const said={};
+function say(who,txt,ms){const el=who==='h'?hes:ahm;[hes,ahm].forEach(c=>{const b=c.querySelector('.bub');if(b)b.remove()});
+ const b=document.createElement('div');b.className='bub';b.textContent=txt;el.appendChild(b);clearTimeout(el._t);el._t=setTimeout(()=>b.remove(),ms||4200)}
+function once(k,who,txt,ms){if(said[k])return;said[k]=1;say(who,txt,ms)}
+
+/* ---------- بطاقة اللفظة ---------- */
+function learn(w,extra,after){
+ const x=wordOf(w);if(!S.words.includes(w)){S.words.push(w);save()}
+ FX.find();
+ show('<p style="color:#8a6a1c;font-weight:700;margin:0">✨ اكتشفت لفظة!</p><div class="wd">'+esc(x?x.d:w)+'</div>'+(x&&x.pics&&x.pics[0]?'<img class="wp" src="'+esc(x.pics[0])+'" alt="">':'')+'<p>'+esc(x?x.m:'')+'</p>'+(extra?'<p class="note">'+extra+'</p>':'')+
+ '<div class="row">'+(x&&x.au?'<button class="btn alt" id="pw">🔊 اسمع اللفظة</button>':'')+'<button class="btn" id="okc">كمّل المغامرة</button></div>');
+ if(x&&x.au){$('pw').onclick=()=>playWord(x.au);setTimeout(()=>playWord(x.au),400)}
+ $('okc').onclick=()=>{hide();after&&after()};
+}
+function show(h){$('card').innerHTML=h;$('ov').classList.add('on');keys.l=keys.r=false}
+function hide(){$('ov').classList.remove('on')}
+
+/* ---------- الحقيبة ---------- */
+function drawBag(){
+ const it=[1,2,3].map(n=>S.marks.includes(n)?'adv/mark_'+n+'.png':null).concat([S.map?'adv/map.webp':null]);
+ $('bag').innerHTML=it.map((s,i)=>'<div class="slot'+(s?' full':'')+'" title="'+(i<3?'علامة '+(i+1):'الخريطة')+'">'+(s?'<img src="'+s+'" alt="">':'')+'</div>').join('');
+}
+function takeMark(n){
+ if(S.marks.includes(n))return;S.marks.push(n);save();$('mk'+n).style.display='none';drawBag();FX.find();
+ const left=3-S.marks.length;
+ say('h',left?'لقينا علامة! باقي '+left+'.':'لقينا العلامات الثلاث! يلا نروح للدروازة.',3500);
+}
+
+/* ---------- الأحداث ---------- */
+function openWin(){
+ if(S.win)return;S.win=true;save();win.querySelector('img').src='adv/dareesha_open.webp';FX.open();mk1.style.display='';
+ learn('دريشه','الدريشة انفتحت، ووراها علامة! اضغط عليها وحطها في الحقيبة.');
+}
+/* سحب اليونية */
+let drag=null;
+sack.addEventListener('pointerdown',e=>{if(S.sack)return;if(Math.abs(P.x-2040)>260){walkTo(2040);return}
+ drag={x0:e.clientX,l0:parseFloat(sack.style.left)};sack.setPointerCapture(e.pointerId);e.stopPropagation();
+ once('sack','h','هذي اليونية ثقيلة! اسحبها على صوب.')});
+sack.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x0)/SC;sack.style.left=Math.max(1800,Math.min(2260,drag.l0+dx))+'px';
+ if(Math.abs(parseFloat(sack.style.left)+70-2040)>130)sackDone()});
+sack.addEventListener('pointerup',()=>{drag=null});
+function sackDone(){if(S.sack)return;S.sack=true;drag=null;save();FX.open();mk2.style.display='';sack.classList.remove('it');
+ learn('اليونية','تحت اليونية كانت مخبية علامة! اضغط عليها.')}
+/* الكبش الشارد (تحدي زمني) */
+let chase=null;
+function goatRun(){
+ if(S.goat||chase)return;goat.classList.add('run');goat.style.left=(1180-100)+'px';
+ say('h','الكبش شارد! يعني هارب! الحقه قبل ١٥ ثانية!',3800);
+ let t=15;$('timer').style.display='block';$('timer').textContent='⏳ '+t;
+ chase=setInterval(()=>{t--;FX.tick();$('timer').textContent='⏳ '+t;if(t<=0){clearInterval(chase);chase=null;$('timer').style.display='none';FX.bad();
+  goat.style.left=(1560-100)+'px';say('h','شرد الكبش ورجع مكانه! حاول مرة ثانية.',3500);goatArmed=false;setTimeout(()=>goatArmed=true,2500)}},1000);
+ setTimeout(()=>goat.classList.remove('run'),2300);
+}
+let goatArmed=true;
+function catchGoat(){if(S.goat||!chase)return;clearInterval(chase);chase=null;$('timer').style.display='none';S.goat=true;save();
+ mk3.style.left=(parseFloat(goat.style.left)+100-45)+'px';mk3.style.display='';FX.open();
+ learn('شارد','مسكت الكبش الشارد! وفي رقبته علامة. اضغط عليها.')}
+/* قفل الدروازة */
+const SYM=['adv/mark_1.png','adv/mark_2.png','adv/mark_3.png','adv/sym_moon.png'];
+function doorLock(){
+ if(S.door)return;
+ if(S.marks.length<3){say('h','الدروازة مقفلة. نحتاج العلامات الثلاث أول!',3500);FX.bad();return}
+ const v=[3,3,3];
+ const draw=()=>{show('<h2>قفل الدروازة</h2><p>الدِّرْوازة باب كبير من خشب، وعليها قفل بثلاث خانات. اضغط كل خانة لين تطلع العلامة الصح.</p><p style="font-size:15px">شوف النقاط تحت كل علامة في حقيبتك: كم نقطة؟ هذا مكانها في القفل (من اليمين).</p>'+
+  '<div class="clue">'+S.marks.slice().sort().map(n=>'<img src="adv/mark_'+n+'.png">').join('')+'</div>'+
+  '<div class="lock" id="lk">'+v.map((s,i)=>'<button data-i="'+i+'"><img src="'+SYM[s]+'"></button>').join('')+'</div><div class="row"><button class="btn" id="try">جرّب المفتاح</button><button class="btn alt" id="cl">بعدين</button></div>');
+  $('lk').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;v[i]=(v[i]+1)%4;b.querySelector('img').src=SYM[v[i]];FX.tick()};
+  $('cl').onclick=hide;
+  $('try').onclick=()=>{if(v[0]===0&&v[1]===1&&v[2]===2){hide();openDoor()}else{FX.bad();$('lk').classList.remove('bad');void $('lk').offsetWidth;$('lk').classList.add('bad')}}};
+ draw();
+}
+function openDoor(){if(chase){clearInterval(chase);chase=null;$('timer').style.display='none'}S.door=true;save();door.querySelector('img').src='adv/darwaz_open.webp';block=-1e9;FX.open();mapEl.style.display='';
+ learn('دروازه','انفتحت الدروازة! وفي داخلها شي ملفوف... اضغط عليه.')}
+function takeMap(){if(S.map)return;if(chase){clearInterval(chase);chase=null;$('timer').style.display='none'}S.map=true;save();mapEl.style.display='none';drawBag();FX.win();
+ S.done=true;save();
+ setTimeout(()=>show('<h2>🎉 خلصت المرحلة الأولى!</h2><img src="adv/map.webp" style="width:170px"><p>لقيت خريطة قديمة! الخط الأحمر يودّي إلى <b>بيت اليدّة</b>... يمكن هناك سر المندوس.</p>'+
+ '<p style="font-weight:700">الألفاظ اللي اكتشفتها:</p><div class="learned">'+S.words.map(w=>{const x=wordOf(w);return '<span>'+esc(x?x.d:w)+'</span>'}).join('')+'</div>'+
+ '<div class="row"><a class="btn" href="adv2.html" style="text-decoration:none">المرحلة الثانية: أسرار بيت اليدّة ←</a></div><div class="row"><button class="btn alt" id="again">العب من جديد</button><a class="btn alt" href="index.html#challenge" style="text-decoration:none">رجوع للمنصة</a></div>'),600);
+}
+document.addEventListener('click',e=>{if(e.target.id==='again'){reset()}});
+
+/* ---------- التفاعل ---------- */
+const ITEMS=[
+ {el:win,x:2525,ok:()=>!S.win,go:openWin,hint:()=>once('win','h','شوف الدريشة! يمكن وراها دليل.')},
+ {el:sack,x:2040,ok:()=>!S.sack,go:()=>once('sack2','h','هذي اليونية ثقيلة! اسحبها بإصبعك على صوب.',4000),hint:()=>once('sackh','a','شو هالكيس الكبير؟')},
+ {el:goat,x:()=>parseFloat(goat.style.left)+100,ok:()=>!S.goat&&!!chase,go:catchGoat},
+ {el:door,x:420,ok:()=>!S.door,go:doorLock,hint:()=>once('door','a','دروازة كبيرة! وعليها قفل غريب.')},
+ {el:mapEl,x:420,ok:()=>S.door&&!S.map,go:takeMap}];
+const ix=it=>typeof it.x==='function'?it.x():it.x;
+let near=null;
+ITEMS.forEach(it=>it.el.addEventListener('click',e=>{e.stopPropagation();if(it.el===sack&&!S.sack&&Math.abs(P.x-2040)<260){it.go();return}
+ if(!it.ok())return;if(Math.abs(P.x-ix(it))<230)it.go();else walkTo(ix(it),it)}));
+$('act').onclick=()=>{if(near){if(near.el===sack){near.go();return}near.go()}};
+$('view').addEventListener('click',e=>{if(e.target.closest('.it,.mk'))return;const r=$('stage').getBoundingClientRect();walkTo(camX+(e.clientX-r.left)/SC)});
+let pendingIt=null;
+function walkTo(x,it){P.tx=Math.max(140,Math.min(WW-140,x));pendingIt=it||null}
+
+/* ---------- التحكم ---------- */
+const keys={l:false,r:false};
+addEventListener('keydown',e=>{if($('ov').classList.contains('on')){if(e.key==='Enter'){const b=$('okc');b&&b.click()}return}
+ if(e.key==='ArrowLeft'||e.key==='a'){keys.l=true;P.tx=null}if(e.key==='ArrowRight'||e.key==='d'){keys.r=true;P.tx=null}
+ if((e.key===' '||e.key==='Enter')&&near){e.preventDefault();$('act').click()}});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.l=false;if(e.key==='ArrowRight'||e.key==='d')keys.r=false});
+function hold(id,k){const b=$(id);const on=e=>{e.preventDefault();keys[k]=true;P.tx=null},off=()=>keys[k]=false;
+ b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off))}
+hold('goL','l');hold('goR','r');
+
+/* ---------- الكاميرا والحلقة ---------- */
+let SC=1,camX=0;
+function fit(){const v=$('view');const h=v.clientHeight,w=v.clientWidth;SC=Math.min(h/WH,Math.max(w/680,.42));if(SC*WH>h)SC=h/WH;
+ $('stage').style.height=(WH*SC)+'px';world.style.transform='scale('+SC+')';$('sky').style.width=(w/SC+2200)+'px';$('sky').style.transform='scale('+SC+')'}
+addEventListener('resize',fit);
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ const paused=$('ov').classList.contains('on');
+ let mv=0;if(!paused){if(keys.l)mv=-1;else if(keys.r)mv=1;else if(P.tx!=null){const d=P.tx-P.x;if(Math.abs(d)<8){P.tx=null;if(pendingIt){const it=pendingIt;pendingIt=null;if(it.ok()||it.el===sack)it.go()}}else mv=Math.sign(d)}}
+ const px0=P.x,hx0=H.x;
+ if(mv){P.dir=mv;P.x+=mv*260*dt;P.x=Math.max(block,Math.min(WW-120,P.x));}
+ ahm.classList.toggle('walk',!!mv);step(ahm,'ahm',Math.abs(P.x-px0));ahm.classList.toggle('flip',P.dir>0);
+ /* حصة تلحق أحمد */
+ const target=P.x-P.dir*120;const hd=target-H.x;const hm=Math.abs(hd)>12?Math.sign(hd):0;if(hm)H.x+=hm*Math.min(260*dt,Math.abs(hd));
+ hes.classList.toggle('walk',!!hm);step(hes,'hes',Math.abs(H.x-hx0));hes.classList.toggle('flip',(hm||P.dir)>0);
+ ahm.style.left=(P.x-65)+'px';hes.style.left=(H.x-65)+'px';
+ /* الكاميرا */
+ const vw=$('view').clientWidth/SC;camX+=((P.x-vw/2)-camX)*Math.min(1,dt*6);camX=Math.max(0,Math.min(WW-vw,camX));
+ world.style.left=(-camX*SC)+'px';$('sky').style.left=(-(camX*.3%3840)*SC)+'px';
+ /* القرب */
+ near=null;let best=230;ITEMS.forEach(it=>{const d=Math.abs(P.x-ix(it));it.el.classList.toggle('near',it.ok()&&d<230);if(it.ok()&&d<best){best=d;near=it}if(it.hint&&it.ok()&&d<420)it.hint()});
+ if(near&&near.el===sack&&S.sack)near=null;
+ const a=$('act');a.classList.toggle('on',!!near);if(near)a.textContent=near.el===sack?'اسحب اليونية ✋':near.el===goat?'امسك الكبش ✋':near.el===door?'افحص القفل 🔒':near.el===mapEl?'خذ الخريطة 🗺️':'افحص ✋';
+ /* الكبش يشرد لما نقرب منه */
+ if(!S.goat&&!chase&&goatArmed&&S.marks.length>=0&&Math.abs(P.x-1560)<380)goatRun();
+ if(P.x<1400)once('barjeel','h','شوف البرجيل فوق البيت! يدخّل الهوا البارد.',3800);
+ requestAnimationFrame(loop)}
+
+/* ---------- البداية / الإعادة ---------- */
+function applyState(){
+ if(S.win){win.querySelector('img').src='adv/dareesha_open.webp';mk1.style.display=S.marks.includes(1)?'none':''}
+ if(S.sack){sack.style.left=(2040+160-70)+'px';sack.classList.remove('it');mk2.style.display=S.marks.includes(2)?'none':''}
+ if(S.goat){goat.style.left=(1180-100)+'px';mk3.style.left=(1180-45)+'px';mk3.style.display=S.marks.includes(3)?'none':''}
+ if(S.door){door.querySelector('img').src='adv/darwaz_open.webp';block=-1e9;mapEl.style.display=S.map?'none':''}
+ $('snd').textContent=S.snd?'🔊':'🔇';drawBag()}
+function reset(){const snd=S.snd;S=fresh();S.snd=snd;S.intro=true;save();location.reload()}
+$('rst').onclick=()=>show('<h2>إعادة المرحلة؟</h2><p>بترجع من البداية وبتنمسح العلامات اللي جمعتها.</p><div class="row"><button class="btn" id="again">إيه، أعيد</button><button class="btn alt" id="no">لا</button></div>');
+document.addEventListener('click',e=>{if(e.target.id==='no')hide()});
+$('snd').onclick=()=>{S.snd=!S.snd;save();$('snd').textContent=S.snd?'🔊':'🔇'};
+function intro(){
+ show('<h2>سر المندوس المفقود</h2><p>في بيت اليدّة، لقى أحمد وحصة <b>مندوس</b> قديم مقفّل بقفل نحاسي، وجنبه رسالة تقول:</p><p class="note">«ضاع مفتاح المندوس بين دروب الأولين، ولن يجده إلا من يعرف حكايات الألفاظ».</p>'+
+ '<h2 style="font-size:20px">المرحلة الأولى: الفريج الغامض</h2><div class="how"><b>طريقة اللعب:</b><ol><li>امشِ بالأسهم (أو الأزرار تحت في الجوال)، أو اضغط على أي مكان تبي تروح له.</li><li>لما يلمع شي، اضغط عليه أو على زر «افحص».</li><li>دوّر على <b>٣ علامات مخفية</b> وحطها في الحقيبة فوق.</li><li>بالعلامات تفتح قفل الدروازة وتلقى الخريطة.</li></ol></div><div class="row"><button class="btn" id="go">يلا نبدأ!</button>'+(S.done?'<a class="btn alt" href="adv2.html" style="text-decoration:none">المرحلة الثانية ←</a>':'')+'</div>');
+ $('go').onclick=()=>{S.intro=true;save();hide();FX.find();say('h','يلا يا أحمد! خلنا ندوّر على المفتاح.',3500)}}
+fit();applyState();requestAnimationFrame(loop);
+if(S.done)setTimeout(()=>{P.x=600;H.x=720},0);
+if(!S.intro||S.done)intro();else setTimeout(()=>say('h','يلا نكمل البحث!'),600);
+window.__A={get S(){return S},P,openWin,sackDone,catchGoat,goatRun,takeMark,openDoor,takeMap,get chase(){return chase}};
+}
+</script>
+</body>
+</html>
