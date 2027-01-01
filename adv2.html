@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>سر المندوس المفقود: أسرار بيت اليدّة</title>
+<style>
+@font-face{font-family:"Baloo";src:url(font/noto-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Baloo";src:url(font/noto-sans-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700}
+:root{--mar:#6f1926;--gold:#c9a14a;--cream:#fbf5ec;--ink:#3b2412}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ef;font-family:"Baloo",system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+#bar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--cream);border-bottom:3px solid var(--gold);z-index:30}
+#bar h1{font-size:16px;margin:0;color:var(--mar);flex:none}
+#bag{flex:1;display:flex;gap:5px;justify-content:center;align-items:center;min-width:0}
+#bag .slot{width:38px;height:38px;border-radius:10px;border:2px dashed #c9a14a;background:#fff8ea;display:grid;place-items:center;overflow:hidden}
+#bag .slot img{width:34px;height:34px;object-fit:contain}
+#bag .slot.full{border-style:solid;animation:pop .5s}
+.ib{width:40px;height:40px;border-radius:12px;border:2px solid var(--mar);background:#fff;color:var(--mar);font-size:18px;display:grid;place-items:center;flex:none;text-decoration:none}
+#view{position:fixed;top:54px;left:0;right:0;bottom:0;overflow:hidden;background:rgb(49,173,252)}
+#stage{position:absolute;left:0;bottom:0;width:100%;overflow:hidden}
+#sky{position:absolute;left:0;bottom:0;height:720px;background:url(adv/room_bg.webp) repeat-x;background-size:auto 720px;transform-origin:left bottom}
+#world{position:absolute;left:0;bottom:0;width:3600px;height:720px;transform-origin:left bottom}
+#ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#e2c38c,#cfa86c);border-top:4px solid #c79c5e}
+.o{position:absolute;bottom:100px}
+.o img{display:block;width:100%;pointer-events:none}
+.it{cursor:pointer}
+.it.near{filter:drop-shadow(0 0 10px #ffd86b) drop-shadow(0 0 4px #fff)}
+.ch{position:absolute;bottom:92px;height:250px;width:130px;transition:none;pointer-events:none}
+.ch img{height:100%;width:auto;position:absolute;bottom:0;left:50%;transform:translateX(-50%);visibility:hidden}.ch img.on{visibility:visible}.ch .bub{visibility:visible}
+
+.ch.flip img{transform:translateX(-50%) scaleX(-1)}
+.bub{position:absolute;bottom:258px;left:50%;transform:translateX(-50%);width:max-content;max-width:330px;background:#fff;border:3px solid var(--mar);border-radius:18px;padding:8px 14px;font-size:22px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 4px 0 #0002;animation:pop .3s}
+.bub:after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:var(--mar);border-bottom:0}
+.mk{position:absolute;width:90px;height:90px;cursor:pointer;animation:glow 1.2s infinite alternate;z-index:4}
+.mk img{width:100%}
+#goat{transition:left 2.2s cubic-bezier(.3,.8,.4,1)}
+#goat.run img{animation:bob .2s infinite alternate;transform:scaleX(-1)}
+#sack{touch-action:none;z-index:5}
+#sack.drag{cursor:grab}
+#timer{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--mar);color:#fff;font-weight:700;font-size:20px;border-radius:14px;padding:4px 16px;z-index:25;display:none}
+#ctl{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;z-index:20;pointer-events:none}
+#ctl button{pointer-events:auto}
+.arw{width:70px;height:70px;border-radius:50%;border:3px solid var(--mar);background:#fffc;font-size:32px;color:var(--mar);font-weight:700}
+.arw:active{background:var(--gold)}
+#act{min-width:120px;height:62px;border-radius:30px;border:3px solid var(--mar);background:var(--gold);color:#fff;font-size:20px;font-weight:700;padding:0 18px;visibility:hidden;text-shadow:0 1px 2px #0005}
+#act.on{visibility:visible;animation:pop .3s}
+.ov{position:fixed;inset:0;background:#2a120bcc;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.ov.on{display:flex}
+.card{background:var(--cream);border:4px solid var(--gold);border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px 18px;text-align:center;animation:pop .35s}
+.card h2{color:var(--mar);margin:4px 0 8px;font-size:24px}
+.card p{font-size:17px;line-height:1.8;margin:6px 0}
+.card .note{background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:10px;font-size:18px;font-weight:700;color:var(--mar)}
+.card img.wp{width:150px;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#f1e5cf}
+.card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;background:var(--mar);color:#fff;border-radius:24px;padding:10px 22px;font-weight:700;font-size:17px}
+.btn.alt{background:#fff;color:var(--mar);border:2px solid var(--mar)}
+.how{text-align:start;font-size:15px;background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0}
+.how ol{margin:2px 0;padding-inline-start:20px}
+.wd{font-size:30px;font-weight:700;color:var(--mar)}
+.lock{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.lock button{width:84px;height:84px;border-radius:16px;border:4px solid var(--gold);background:#5a3418;padding:4px}
+.lock button img{width:100%;height:100%}
+.lock.bad{animation:shake .4s}
+.clue{display:flex;gap:8px;justify-content:center}.clue img{width:56px}
+.learned{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.learned span{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:2px 12px;font-weight:700}
+@keyframes bob{from{margin-bottom:0}to{margin-bottom:8px}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bub{animation:none}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #fff)}to{filter:drop-shadow(0 0 16px #ffd86b)}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@media (hover:hover) and (pointer:fine){#ctl .arw{display:none}}
+#dark{position:fixed;top:54px;left:0;right:0;bottom:0;pointer-events:none;z-index:15;opacity:0;transition:opacity 1.2s}
+#dark.on{opacity:1}
+.glow{filter:drop-shadow(0 0 14px #ffd86b) drop-shadow(0 0 30px #ffb84d)!important}
+.piece{position:absolute;width:110px;cursor:pointer;z-index:9;animation:glow 1.2s infinite alternate}
+.piece img{width:100%}
+.lt{display:flex;flex-direction:column;gap:8px;margin:10px auto;max-width:380px}
+.slot2{min-height:58px;border:3px dashed var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff8ea;font-size:14px;color:#a08560}
+.slot2.ok{border-style:solid;border-color:#3f7d3a;background:#f3e3bf}
+.pc{background:#f3e3bf;color:#3b2412;font-weight:700;font-size:18px;padding:12px 14px;border-radius:6px;box-shadow:0 2px 6px #0003;cursor:grab;touch-action:none;user-select:none;clip-path:polygon(0 8%,6% 0,15% 6%,26% 0,38% 7%,50% 0,62% 6%,74% 0,86% 7%,95% 0,100% 8%,100% 92%,94% 100%,84% 93%,72% 100%,60% 94%,48% 100%,36% 93%,24% 100%,12% 94%,0 100%)}
+.pc.sel{outline:3px solid var(--mar)}
+.pool{display:flex;flex-direction:column;gap:8px;margin:10px auto;max-width:380px}
+.letter{background:#f3e3bf;border-radius:8px;padding:16px;font-size:20px;font-weight:700;line-height:2;box-shadow:inset 0 0 30px #c9a14a66}
+</style>
+</head>
+<body>
+<div id="bar">
+ <a class="ib" href="index.html#challenge" title="رجوع للمنصة">→</a>
+ <h1>أسرار بيت اليدّة</h1>
+ <div id="bag" title="حقيبة المقتنيات"></div>
+ <button class="ib" id="snd" title="الصوت">🔊</button>
+ <button class="ib" id="rst" title="إعادة المرحلة">↻</button>
+</div>
+<div id="view"><div id="stage"><div id="sky"></div><div id="world"><div id="ground"></div></div></div></div>
+<div id="timer"></div>
+<div id="ctl"><button class="arw" id="goR" aria-label="يمين">▶</button><button id="act">افحص ✋</button><button class="arw" id="goL" aria-label="يسار">◀</button></div>
+<div id="dark"></div>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+
+<script>
+/* ===== سر المندوس المفقود: المرحلة الثانية «أسرار بيت اليدّة» =====
+ كل الصور ملفات مستقلة في مجلد adv/ (صور مؤقتة). الألفاظ من words.json حرفياً. */
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WW=2400,WH=720,KEY='mandoosAdv2';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+let S1={};try{S1=JSON.parse(localStorage.getItem('mandoosAdv'))||{}}catch(e){}
+const fresh=()=>({pieces:[],dalla:false,takya:false,dark:false,fanar:false,mandoos:false,done:false,words:[],intro:false,snd:S1.snd!==false});
+if(!S.pieces)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let WORDS=[];const AUD={};
+fetch('words.json').then(r=>r.json()).then(d=>WORDS=d).catch(()=>{});
+const wordOf=w=>WORDS.find(x=>x.w===w);
+function playWord(au){if(!au||!S.snd)return;const[g,k]=au.split('|');
+ const go=d=>{try{new Audio('data:audio/mpeg;base64,'+d[k]).play().catch(()=>{})}catch(e){}};
+ if(AUD[g])go(AUD[g]);else fetch('au/'+g+'.json').then(r=>r.json()).then(d=>{AUD[g]=d;go(d)}).catch(()=>{})}
+let AC=null;
+function tone(seq,type,vol){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime;
+ seq.forEach(([f,st,du])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(vol||.35,t0+st+.02);g.gain.exponentialRampToValueAtTime(.001,t0+st+du);o.connect(g).connect(AC.destination);o.start(t0+st);o.stop(t0+st+du+.05)})}catch(e){}}
+const FX={find:()=>tone([[784,0,.2],[988,.1,.25],[1319,.2,.5]]),open:()=>tone([[220,0,.15],[330,.08,.2],[440,.16,.35]],'square',.12),
+ bad:()=>tone([[300,0,.2],[220,.15,.35]],'sine',.3),win:()=>tone([[523,0,.25],[659,.18,.25],[784,.36,.25],[1047,.54,.7],[1319,.8,.9]]),
+ tick:()=>tone([[1200,0,.05]],'square',.05),off:()=>tone([[400,0,.3],[200,.2,.6]],'sawtooth',.12)};
+
+/* ---------- الغرفة ---------- */
+const world=$('world');
+function put(id,src,x,w,opt={}){const d=document.createElement('div');d.className='o'+(opt.it?' it':'');d.id=id;d.style.left=(x-w/2)+'px';d.style.width=w+'px';if(opt.b!=null)d.style.bottom=opt.b+'px';if(opt.z)d.style.zIndex=opt.z;
+ d.innerHTML='<img src="'+src+'" alt="">';world.appendChild(d);return d}
+put('haseer','adv/haseer.png',1880,520,{b:84});
+const sadu=put('sadu','adv/sadu.png',1700,240,{it:1,b:250});
+const dalla=put('dalla','adv/dalla.png',1450,150,{it:1,b:96,z:5});dalla.style.transition='transform .6s';
+const takya=put('takya','adv/takya.png',1080,190,{it:1,b:96,z:5});takya.style.touchAction='none';
+put('shelf','adv/shelf.png',760,260,{b:380});
+const fanar=put('fanar','adv/fanar_off.png',760,120,{it:1,b:96,z:5});
+const mandoos=put('mandoos','adv/mandoos.png',330,300,{it:1,b:96,z:4});
+function pieceEl(n,x,b){const p=document.createElement('div');p.className='piece';p.id='pc'+n;p.style.left=(x-55)+'px';p.style.bottom=b+'px';p.innerHTML='<img src="adv/piece.png" alt="">';p.style.display='none';world.appendChild(p);
+ p.onclick=e=>{e.stopPropagation();if(Math.abs(P.x-x)<260)takePiece(n);else walkTo(x)};return p}
+const pc1=pieceEl(1,1450,100),pc2=pieceEl(2,1080,100),pc3=pieceEl(3,700,420);
+
+const FR={ahm:[1,2,3,4].map(i=>'adv/ahmed_walk'+i+'.webp'),hes:[1,2,3,4].map(i=>'adv/hessa_walk'+i+'.webp')};
+function chr(id,k){const d=document.createElement('div');d.className='ch';d.id=id;d.innerHTML=FR[k].map(s=>'<img src="'+s+'" alt="">').join('');world.appendChild(d);return d}
+const hes=chr('hes','hes'),ahm=chr('ahm','ahm');hes.style.zIndex=7;ahm.style.zIndex=8;
+const P={x:2250,dir:-1,tx:null},H={x:2360};
+const anim={ahm:{t:0,f:3},hes:{t:0,f:3}},STEP=48;
+function step(el,k,dist){const a=anim[k];if(dist>0){a.t+=dist;if(a.t>=STEP){a.t-=STEP;a.f=(a.f+1)%4}}else{a.f=3;a.t=0}
+ [...el.querySelectorAll('img')].forEach((im,i)=>im.classList.toggle('on',i===a.f))}
+
+const said={};
+function say(who,txt,ms){const el=who==='h'?hes:ahm;[hes,ahm].forEach(c=>{const b=c.querySelector('.bub');if(b)b.remove()});
+ const b=document.createElement('div');b.className='bub';b.textContent=txt;el.appendChild(b);clearTimeout(el._t);el._t=setTimeout(()=>b.remove(),ms||4200)}
+function once(k,who,txt,ms){if(said[k])return;said[k]=1;say(who,txt,ms)}
+function show(h){$('card').innerHTML=h;$('ov').classList.add('on');keys.l=keys.r=false}
+function hide(){$('ov').classList.remove('on')}
+function learn(w,extra,after){
+ const x=wordOf(w);if(!S.words.includes(w)){S.words.push(w);save()}FX.find();
+ show('<p style="color:#8a6a1c;font-weight:700;margin:0">✨ اكتشفت لفظة!</p><div class="wd">'+esc(x?x.d:w)+'</div>'+(x&&x.pics&&x.pics[0]?'<img class="wp" src="'+esc(x.pics[0])+'" alt="">':'')+'<p>'+esc(x?x.m:'')+'</p>'+(extra?'<p class="note">'+extra+'</p>':'')+
+ '<div class="row">'+(x&&x.au?'<button class="btn alt" id="pw">🔊 اسمع اللفظة</button>':'')+'<button class="btn" id="okc">كمّل المغامرة</button></div>');
+ if(x&&x.au){$('pw').onclick=()=>playWord(x.au);setTimeout(()=>playWord(x.au),400)}
+ $('okc').onclick=()=>{hide();after&&after()};
+}
+function drawBag(){$('bag').innerHTML=[1,2,3].map(n=>'<div class="slot'+(S.pieces.includes(n)?' full':'')+'" title="قطعة '+n+' من الرسالة">'+(S.pieces.includes(n)?'<img src="adv/piece.png" alt="">':'')+'</div>').join('')}
+function takePiece(n){if(S.pieces.includes(n))return;S.pieces.push(n);save();$('pc'+n).style.display='none';drawBag();FX.find();
+ const left=3-S.pieces.length;
+ if(n===2&&!S.dark){setTimeout(goDark,1600);say('h','لقينا قطعة ثانية من الرسالة!',1500);return}
+ say('h',left?'قطعة من رسالة! باقي '+left+'.':'جمعنا القطع الثلاث! يلا عند المندوس نركّبها.',3600)}
+
+/* ---------- الأحداث ---------- */
+function liftDalla(){if(S.dalla)return;S.dalla=true;save();dalla.style.transform='translate(80px,-20px)';FX.open();pc1.style.display='';
+ learn('دله','رفعت الدلّة، وتحتها ورقة مقطوعة! اضغط عليها.')}
+let drag=null;
+takya.addEventListener('pointerdown',e=>{if(S.takya)return;if(Math.abs(P.x-1080)>260){walkTo(1080);return}
+ drag={x0:e.clientX,l0:parseFloat(takya.style.left)};takya.setPointerCapture(e.pointerId);e.stopPropagation();once('tk','h','اسحب التكية على صوب!')});
+takya.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x0)/SC;takya.style.left=Math.max(850,Math.min(1300,drag.l0+dx))+'px';
+ if(Math.abs(parseFloat(takya.style.left)+95-1080)>130)takyaDone()});
+takya.addEventListener('pointerup',()=>drag=null);
+function takyaDone(){if(S.takya)return;S.takya=true;drag=null;save();FX.open();pc2.style.display='';takya.classList.remove('it');
+ learn('تكيه','ورا التكية كانت مخبّية قطعة ثانية! اضغط عليها.')}
+function goDark(){if(S.fanar)return;S.dark=true;save();$('dark').classList.add('on');FX.off();fanar.classList.add('glow');
+ say('h','ياااه! انطفى النور! دوّر على الفنر بسرعة!',4000)}
+function lightFanar(){if(S.fanar)return;if(!S.dark){say('h','الفنر طافي، بس الحين النور زين. نحتاجه بعدين.',3500);return}
+ S.fanar=true;S.dark=false;save();fanar.querySelector('img').src='adv/fanar_on.png';fanar.classList.remove('glow');$('dark').classList.remove('on');FX.open();pc3.style.display='';
+ learn('الفنر','ولّعت الفنر ورجع النور! وشوف فوق الرف... قطعة ثالثة!')}
+function atMandoos(){
+ if(!S.mandoos){S.mandoos=true;save();learn('المندوس','هذا هو المندوس اللي ضاع مفتاحه! مقفّل بقفل نحاسي.',()=>{if(S.pieces.length===3)setTimeout(puzzle,300);else say('h','نحتاج القطع الثلاث من الرسالة أول.',3500)});return}
+ if(S.pieces.length<3){say('h','باقي '+(3-S.pieces.length)+' من قطع الرسالة. دوّر زين!',3500);FX.bad();return}
+ puzzle()}
+
+/* ---------- لغز الرسالة (سحب وإفلات) ---------- */
+const LINES=['يا أحفادي الغاليين،','مفتاح المندوس انكسر ثلاث قطع،','وخبّيتها في سوق الأولين عند الباعة.'];
+function puzzle(){
+ const order=[0,1,2].sort(()=>Math.random()-.5);if(order.join()==='0,1,2')order.reverse();
+ const placed=[null,null,null];let sel=null;
+ show('<h2>رتّب رسالة اليدّة</h2><p>القطع الثلاث من رسالة وحدة. اسحب كل قطعة لمكانها (أو اضغط القطعة وبعدين المكان) لين تقرا الرسالة صح.</p>'+
+  '<div class="lt" id="lt">'+[0,1,2].map(i=>'<div class="slot2" data-s="'+i+'">'+['السطر الأول','السطر الثاني','السطر الثالث'][i]+'</div>').join('')+'</div>'+
+  '<div class="pool" id="pool">'+order.map(i=>'<div class="pc" data-p="'+i+'">'+LINES[i]+'</div>').join('')+'</div><div class="row"><button class="btn alt" id="cl">بعدين</button></div>');
+ $('cl').onclick=hide;
+ const tryPut=(pi,si,el)=>{if(placed[si]!=null)return;
+  if(pi===si){placed[si]=pi;const s=document.querySelector('[data-s="'+si+'"]');s.classList.add('ok');s.textContent=LINES[pi];el.remove();FX.find();
+   if(placed.every(v=>v!=null))setTimeout(finish,700)}
+  else{FX.bad();el.style.transform='';el.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:300})}};
+ $('pool').querySelectorAll('.pc').forEach(el=>{
+  let d0=null;
+  el.addEventListener('pointerdown',e=>{d0={x:e.clientX,y:e.clientY,m:false};try{el.setPointerCapture(e.pointerId)}catch(_){}});
+  el.addEventListener('pointermove',e=>{if(!d0)return;const dx=e.clientX-d0.x,dy=e.clientY-d0.y;if(Math.abs(dx)+Math.abs(dy)>6)d0.m=true;if(d0.m){el.style.transform='translate('+dx+'px,'+dy+'px)';el.style.position='relative';el.style.zIndex=5}});
+  el.addEventListener('pointerup',e=>{const moved=d0&&d0.m;d0=null;
+   if(moved){el.style.visibility='hidden';const t=document.elementFromPoint(e.clientX,e.clientY);el.style.visibility='';const s=t&&t.closest('[data-s]');el.style.transform='';
+    if(s)tryPut(+el.dataset.p,+s.dataset.s,el);return}
+   document.querySelectorAll('.pc').forEach(x=>x.classList.remove('sel'));sel=el;el.classList.add('sel')});
+ });
+ $('lt').onclick=e=>{const s=e.target.closest('[data-s]');if(s&&sel){tryPut(+sel.dataset.p,+s.dataset.s,sel);sel=null}};
+}
+function finish(){S.done=true;save();FX.win();
+ show('<h2>🎉 خلصت المرحلة الثانية!</h2><div class="letter">'+LINES.join('<br>')+'<br><span style="color:var(--mar)">يدّتكم</span></div>'+
+ '<p>عرفنا السر: مفتاح المندوس ثلاث قطع، وهي في <b>سوق الأولين</b>.</p><p style="font-weight:700">الألفاظ اللي اكتشفتها:</p><div class="learned">'+S.words.map(w=>{const x=wordOf(w);return '<span>'+esc(x?x.d:w)+'</span>'}).join('')+'</div>'+
+ '<p class="note">المرحلة الثالثة «سوق الأولين» قريباً.</p><div class="row"><button class="btn" id="again">العب من جديد</button><a class="btn alt" href="index.html#challenge" style="text-decoration:none">رجوع للمنصة</a></div>')}
+document.addEventListener('click',e=>{if(e.target.id==='again')reset();if(e.target.id==='no')hide()});
+
+/* ---------- التفاعل ---------- */
+const ITEMS=[
+ {el:sadu,x:1700,ok:()=>!said.sadu,go:()=>once('sadu','h','شوف السدو المعلّق على الجدار! ألوانه حلوة.',3500)},
+ {el:dalla,x:1450,ok:()=>!S.dalla,go:liftDalla,hint:()=>once('dl','h','شوف الدلّة! ليش محطوطة على الأرض؟')},
+ {el:takya,x:1080,ok:()=>!S.takya,go:()=>once('tk2','h','التكية ثقيلة، اسحبها بإصبعك على صوب.',4000),hint:()=>once('tkh','a','التكية مب في مكانها!')},
+ {el:fanar,x:760,ok:()=>!S.fanar,go:lightFanar},
+ {el:mandoos,x:330,ok:()=>!S.done,go:atMandoos,hint:()=>once('md','h','المندوس! هذا اللي نبي نفتحه.')}];
+let near=null;
+ITEMS.forEach(it=>it.el.addEventListener('click',e=>{e.stopPropagation();if(it.el===takya&&!S.takya&&Math.abs(P.x-1080)<260){it.go();return}
+ if(!it.ok())return;if(Math.abs(P.x-it.x)<230)it.go();else walkTo(it.x,it)}));
+$('act').onclick=()=>{if(near)near.go()};
+$('view').addEventListener('click',e=>{if(e.target.closest('.it,.piece'))return;const r=$('stage').getBoundingClientRect();walkTo(camX+(e.clientX-r.left)/SC)});
+let pendingIt=null;
+function walkTo(x,it){P.tx=Math.max(140,Math.min(WW-140,x));pendingIt=it||null}
+const keys={l:false,r:false};
+addEventListener('keydown',e=>{if($('ov').classList.contains('on')){if(e.key==='Enter'){const b=$('okc');b&&b.click()}return}
+ if(e.key==='ArrowLeft'||e.key==='a'){keys.l=true;P.tx=null}if(e.key==='ArrowRight'||e.key==='d'){keys.r=true;P.tx=null}
+ if((e.key===' '||e.key==='Enter')&&near){e.preventDefault();$('act').click()}});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.l=false;if(e.key==='ArrowRight'||e.key==='d')keys.r=false});
+function hold(id,k){const b=$(id);const on=e=>{e.preventDefault();keys[k]=true;P.tx=null},off=()=>keys[k]=false;
+ b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off))}
+hold('goL','l');hold('goR','r');
+
+let SC=1,camX=0;
+function fit(){const v=$('view');const h=v.clientHeight,w=v.clientWidth;SC=Math.min(h/WH,Math.max(w/680,.42));if(SC*WH>h)SC=h/WH;
+ $('stage').style.height=(WH*SC)+'px';world.style.transform='scale('+SC+')';$('sky').style.width=(w/SC+2200)+'px';$('sky').style.transform='scale('+SC+')'}
+addEventListener('resize',fit);
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const paused=$('ov').classList.contains('on');
+ let mv=0;if(!paused){if(keys.l)mv=-1;else if(keys.r)mv=1;else if(P.tx!=null){const d=P.tx-P.x;if(Math.abs(d)<8){P.tx=null;if(pendingIt){const it=pendingIt;pendingIt=null;if(it.ok())it.go()}}else mv=Math.sign(d)}}
+ const px0=P.x,hx0=H.x;
+ if(mv){P.dir=mv;P.x+=mv*260*dt;P.x=Math.max(140,Math.min(WW-120,P.x))}
+ step(ahm,'ahm',Math.abs(P.x-px0));ahm.classList.toggle('flip',P.dir>0);
+ const target=P.x-P.dir*120,hd=target-H.x,hm=Math.abs(hd)>12?Math.sign(hd):0;if(hm)H.x+=hm*Math.min(260*dt,Math.abs(hd));
+ step(hes,'hes',Math.abs(H.x-hx0));hes.classList.toggle('flip',(hm||P.dir)>0);
+ ahm.style.left=(P.x-65)+'px';hes.style.left=(H.x-65)+'px';
+ const vw=$('view').clientWidth/SC;camX+=((P.x-vw/2)-camX)*Math.min(1,dt*6);camX=Math.max(0,Math.min(WW-vw,camX));
+ world.style.left=(-camX*SC)+'px';$('sky').style.left=(-(camX*.5%1920)*SC)+'px';
+ if(S.dark){const r=ahm.getBoundingClientRect(),v=$('view').getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height*.45-v.top;
+  $('dark').style.background='radial-gradient(circle '+(230*SC)+'px at '+cx+'px '+cy+'px, rgba(0,0,0,0) 40%, rgba(10,5,0,.93) 100%)'}
+ near=null;let best=230;ITEMS.forEach(it=>{const d=Math.abs(P.x-it.x);it.el.classList.toggle('near',it.ok()&&d<230);if(it.ok()&&d<best){best=d;near=it}if(it.hint&&it.ok()&&d<420)it.hint()});
+ const a=$('act');a.classList.toggle('on',!!near);if(near)a.textContent=near.el===takya?'اسحب التكية ✋':near.el===dalla?'ارفع الدلّة ✋':near.el===fanar?'ولّع الفنر 🔥':near.el===mandoos?'افحص المندوس 🔒':'شوف 👀';
+ requestAnimationFrame(loop)}
+
+function applyState(){
+ if(S.dalla){dalla.style.transform='translate(80px,-20px)';pc1.style.display=S.pieces.includes(1)?'none':''}
+ if(S.takya){takya.style.left=(1080+160-95)+'px';takya.classList.remove('it');pc2.style.display=S.pieces.includes(2)?'none':''}
+ if(S.dark&&!S.fanar){$('dark').classList.add('on');fanar.classList.add('glow')}
+ if(S.takya&&S.pieces.includes(2)&&!S.dark&&!S.fanar)setTimeout(goDark,1500);
+ if(S.fanar){fanar.querySelector('img').src='adv/fanar_on.png';pc3.style.display=S.pieces.includes(3)?'none':''}
+ $('snd').textContent=S.snd?'🔊':'🔇';drawBag()}
+function reset(){const snd=S.snd;S=fresh();S.snd=snd;S.intro=true;save();location.reload()}
+$('rst').onclick=()=>show('<h2>إعادة المرحلة؟</h2><p>بترجع من البداية وبتنمسح القطع اللي جمعتها.</p><div class="row"><button class="btn" id="again">إيه، أعيد</button><button class="btn alt" id="no">لا</button></div>');
+$('snd').onclick=()=>{S.snd=!S.snd;save();$('snd').textContent=S.snd?'🔊':'🔇'};
+function intro(){
+ show('<h2>المرحلة الثانية: أسرار بيت اليدّة</h2><p>الخريطة ودّت أحمد وحصة إلى <b>بيت اليدّة</b>. في الغرفة المندوس المقفول، ويمكن اليدّة خلّت لهم رسالة...</p>'+
+ '<div class="how"><b>طريقة اللعب:</b><ol><li>امشِ بالأسهم أو الأزرار، أو اضغط على المكان اللي تبي تروح له.</li><li>فتّش الغرفة: ارفع الأغراض واسحبها من مكانها.</li><li>دوّر على <b>٣ قطع</b> من رسالة مقطوعة.</li><li>إذا انطفى النور، دوّر على الفنر.</li><li>عند المندوس، رتّب الرسالة واعرف السر.</li></ol></div><div class="row"><button class="btn" id="go">يلا نبدأ!</button></div>');
+ $('go').onclick=()=>{S.intro=true;save();hide();FX.find();say('h','هذا بيت اليدّة! خلنا نفتّش الغرفة.',3500)}}
+fit();applyState();requestAnimationFrame(loop);
+if(!S.intro||S.done)intro();else setTimeout(()=>say('h','يلا نكمل التفتيش!'),600);
+window.__A={get S(){return S},P,liftDalla,takyaDone,goDark,lightFanar,takePiece,atMandoos,puzzle,walkTo};
+}
+</script>
+</body>
+</html>
