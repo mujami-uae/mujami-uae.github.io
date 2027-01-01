@@ -94,6 +94,7 @@ h2{font-size:clamp(24px,5vw,36px);margin:24px 0 6px}
 .tnav a{text-decoration:none;color:var(--ink);font-size:15px}
 .tnav a.add{background:var(--mar);color:#fff;border-radius:10px;padding:4px 12px}
 @media(min-width:900px){.tnav{display:flex}}
+@media(max-width:899px){.top.home{display:none}}
 .sec .si{display:block;max-width:none;width:calc(100% + 28px);margin:-14px -14px 10px;aspect-ratio:16/10;object-fit:cover;border-radius:14px 14px 0 0;background:var(--sand)}.sec .si.fit{object-fit:contain;background:#f3e6cf}
 .logos{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;background:var(--bg);max-width:1100px;margin:0 auto}.logos img{height:44px;width:auto;max-width:30%;object-fit:contain}.lg{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12px;color:var(--ink);font-weight:700}.lg img{height:64px;width:auto}
 /* كنز الألفاظ */
@@ -263,7 +264,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 16px}
 </head>
 <body>
 <div class="logos"><img src="img/logo_moe.webp" alt="شعار التربية والتعليم"><img src="img/logo_charter.webp" alt="شعار الميثاق الوطني للتعليم"><img src="img/logo_slogan2.webp" alt="بالميثاق نبلغ الآفاق"></div>
-<header class="top"><button id="back" hidden>رجوع</button><b id="ttl">معجمي</b><nav class="tnav"><a href="#home">الرئيسية</a><a href="#about">حكايتنا</a><a href="#roads">دروب الأولين</a><a href="#words">معجمنا</a><a href="#tales">يوميات أحمد وحصة</a><a href="#friends">أهلنا</a><a href="#challenge">نتحدّاكم</a><a href="#journey">حصادنا</a><a class="add" href="#add">+ شاركنا لفظة</a></nav></header>
+<header class="top home"><button id="back" hidden>رجوع</button><b id="ttl"></b><nav class="tnav"><a href="#home">الرئيسية</a><a href="#about">حكايتنا</a><a href="#roads">دروب الأولين</a><a href="#words">معجمنا</a><a href="#tales">يوميات أحمد وحصة</a><a href="#friends">أهلنا</a><a href="#challenge">نتحدّاكم</a><a href="#journey">حصادنا</a><a class="add" href="#add">+ شاركنا لفظة</a></nav></header>
 
 <main>
 <!-- الرئيسية -->
@@ -807,14 +808,14 @@ $('tl').innerHTML=TL.map(([d,t])=>'<li><b>'+d+'</b>'+t+'</li>').join('');
 $('stg').innerHTML=STG.map(([h,p])=>'<li><b>'+h+'</b>'+p+'</li>').join('');
 
 /* التنقل */
-const NAMES={home:'معجمي',roads:'دروب الأولين',words:'معجمنا',tales:'يوميات أحمد وحصة',challenge:'نتحدّاكم',passport:'جواز المستكشف',friends:'أهلنا',journey:'حصادنا',about:'حكايتنا',add:'شاركنا لفظة'};
+const NAMES={home:'',roads:'دروب الأولين',words:'معجمنا',tales:'يوميات أحمد وحصة',challenge:'نتحدّاكم',passport:'جواز المستكشف',friends:'أهلنا',journey:'حصادنا',about:'حكايتنا',add:'شاركنا لفظة'};
 function route(){
  let h=location.hash.slice(1)||'home',scr=h;
  if(h.startsWith('p-')&&PM[h.slice(2)]){if(curPlace!==h.slice(2))pCat='';curPlace=h.slice(2);scr='place';mark('places',curPlace);drawPlace();upd()}
  else if(!NAMES[h]){h=scr='home'}
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+scr));
  $('ttl').textContent=scr==='place'?PM[curPlace].n:NAMES[scr];
- $('back').hidden=scr==='home';$('back').dataset.to=scr==='place'?'roads':'home';
+ $('back').hidden=scr==='home';document.querySelector('.top').classList.toggle('home',scr==='home');$('back').dataset.to=scr==='place'?'roads':'home';
  document.querySelectorAll('.bbar a').forEach(a=>a.classList.toggle('on',a.dataset.r===scr));
  if(scr==='words')drawWords();
  if(scr==='tales')drawTales();
