@@ -253,6 +253,14 @@ form input,form textarea{width:100%;border:2px solid var(--line);border-radius:1
 form input:focus,form textarea:focus{outline:3px solid var(--gold)}
 .okmsg{background:#e5efd9;border:2px solid var(--green);border-radius:14px;padding:10px 14px}
 
+.ahh{background:var(--mar);color:#fff;border-radius:18px;padding:16px;text-align:center;margin:10px 0 14px}.ahh h2{color:#fff;font-size:clamp(24px,6vw,30px)}.ahh p{margin:6px 0 0;font-size:16px;color:#f6e7c9}
+.ahg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:760px){.ahg{grid-template-columns:repeat(3,1fr)}}
+.aht{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;min-height:120px;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
+.aht svg{width:34px;height:34px;color:var(--mar)}.aht b{font-size:17px;color:var(--ink)}.aht small{color:var(--mut);font-size:13px;line-height:1.4}.aht.on{border-color:var(--gold);box-shadow:0 0 0 3px #c9a14a55}
+.ahp{background:#fff8ea;border:2px solid var(--gold);border-radius:18px;padding:14px;margin:14px 0;max-width:680px}.ahp h3{font-size:20px;margin-bottom:6px}
+.ahw{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}.ahw img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:var(--sand);flex:none}.ahw b{font-size:20px;color:var(--mar)}.ahw p{margin:2px 0 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.vs div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center}.vs img{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold)}.vs b{display:block;font-size:30px;color:var(--mar);line-height:1.2}.vs div.win{border-color:var(--gold);background:#fff2cf}
+.wait{border:2px dashed var(--gold);border-radius:14px;padding:12px;background:#fff;color:var(--brown)}
 /* الشريط السفلي */
 .bbar{position:fixed;bottom:0;inset-inline:0;z-index:30;background:var(--paper);border-top:2px solid var(--gold);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 .bbar a{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;text-decoration:none;color:var(--mut);font-size:13px;min-height:58px}
@@ -392,6 +400,15 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 16px}
  </div>
 </div></section>
 
+
+<!-- أولياء الأمور (تجربة) -->
+<section id="s-ahl" class="scr"><div class="wrap">
+ <div class="ahh"><h2>أهلنا.. أصل الحكاية</h2><p>من ذاكرة أهلنا نُحيي مفرداتنا، وبمشاركتهم نحفظ موروثنا للأجيال.</p></div>
+ <p class="lead">أنشطة لولي الأمر وأبنائه. مفتوحة للجميع، بدون تسجيل دخول ولا حساب، وما نحفظ أي اسم في المنصة.</p>
+ <div class="ahg" id="ahG"></div>
+ <div class="ahp" id="ahP" hidden></div>
+</div></section>
+
 <!-- أضف كلمة -->
 <section id="s-add" class="scr"><div class="wrap">
  <h2>شاركنا لفظة</h2>
@@ -466,8 +483,8 @@ function charCard(c){const f=c.img&&/img\/ch\/(yad|yadda|ahmed|hessa)\.webp$/.te
 function home(){
  $('map').insertAdjacentHTML('beforeend',PL.map(p=>'<button class="pin" style="left:'+p.x+'%;top:'+p.y+'%" data-p="'+p.id+'">'+p.n+'</button>').join(''));
  $('places').innerHTML=PL.map(p=>'<button class="place" data-p="'+p.id+'"><img class="plimg" src="img/pl_'+p.id+'.webp" alt=""><span class="av">'+av(p.own)+'</span><span><h3>'+p.n+'</h3><p>'+p.d+'</p><span class="n">'+W.filter(x=>x.p===p.id).length+' كلمة</span></span></button>').join('');
- const S=[['about','حكايتنا','التعريف بالمبادرة وأهدافها.'],['roads','دروب الأولين','استكشاف الأماكن الستة وألفاظها.'],['words','معجمنا','الألفاظ ومعانيها وصورها وأصواتها.'],['tales','يوميات أحمد وحصة','القصص والمواقف والحكايات العائلية.'],['friends','أهلنا','شخصيات معجمي.'],['challenge','نتحدّاكم','الألعاب والمسابقات اللغوية.'],['journey','حصادنا','إنجازات المبادرة وأثرها.'],['add','شاركنا لفظة','المساهمة في توثيق الألفاظ الإماراتية.'],['passport','جواز المستكشف','أختام وشارات كلما اكتشفت كلمات جديدة.']];
- const SI={roads:'img/sec_fmap.webp',words:'img/sec_words.webp',about:'img/sec_about.webp',challenge:'img/sec_challenge.webp',tales:'img/sec_tales.webp',add:'img/sec_add.webp',journey:'img/sec_journey.webp',passport:'img/k1.webp',friends:'img/sec_friends.webp'};
+ const S=[['about','حكايتنا','التعريف بالمبادرة وأهدافها.'],['roads','دروب الأولين','استكشاف الأماكن الستة وألفاظها.'],['words','معجمنا','الألفاظ ومعانيها وصورها وأصواتها.'],['tales','يوميات أحمد وحصة','القصص والمواقف والحكايات العائلية.'],['friends','أهلنا','شخصيات معجمي.'],['challenge','نتحدّاكم','الألعاب والمسابقات اللغوية.'],['journey','حصادنا','إنجازات المبادرة وأثرها.'],['add','شاركنا لفظة','المساهمة في توثيق الألفاظ الإماراتية.'],['ahl','أهلنا.. أصل الحكاية','أنشطة لأولياء الأمور وأبنائهم.'],['passport','جواز المستكشف','أختام وشارات كلما اكتشفت كلمات جديدة.']];
+ const SI={roads:'img/sec_fmap.webp',words:'img/sec_words.webp',about:'img/sec_about.webp',challenge:'img/sec_challenge.webp',tales:'img/sec_tales.webp',add:'img/sec_add.webp',journey:'img/sec_journey.webp',passport:'img/k1.webp',ahl:'img/cover4.webp',friends:'img/sec_friends.webp'};
  $('secs').innerHTML=S.map(([r,h,p,b])=>'<a class="sec'+(b?' big':'')+'" href="#'+r+'" style="text-decoration:none"><img class="si'+''+'" src="'+SI[r]+'" alt=""><h3>'+h+'</h3><p>'+p+'</p></a>').join('');
  $('crew').innerHTML=['yad','yadda','ahmed','hessa'].map(k=>'<figure><img src="'+CH[k].img+'" alt=""><figcaption>'+CH[k].n+'</figcaption></figure>').join('');
  const cs=Object.values(CH).map(charCard).join('');$('charsHome').innerHTML=cs;$('charsAll').innerHTML=cs;
@@ -810,7 +827,7 @@ $('tl').innerHTML=TL.map(([d,t])=>'<li><b>'+d+'</b>'+t+'</li>').join('');
 $('stg').innerHTML=STG.map(([h,p])=>'<li><b>'+h+'</b>'+p+'</li>').join('');
 
 /* التنقل */
-const NAMES={home:'',roads:'دروب الأولين',words:'معجمنا',tales:'يوميات أحمد وحصة',challenge:'نتحدّاكم',passport:'جواز المستكشف',friends:'أهلنا',journey:'حصادنا',about:'حكايتنا',add:'شاركنا لفظة'};
+const NAMES={home:'',roads:'دروب الأولين',words:'معجمنا',tales:'يوميات أحمد وحصة',challenge:'نتحدّاكم',passport:'جواز المستكشف',friends:'أهلنا',journey:'حصادنا',about:'حكايتنا',add:'شاركنا لفظة',ahl:'أهلنا.. أصل الحكاية'};
 function route(){
  let h=location.hash.slice(1)||'home',scr=h;
  if(h.startsWith('p-')&&PM[h.slice(2)]){if(curPlace!==h.slice(2))pCat='';curPlace=h.slice(2);scr='place';mark('places',curPlace);drawPlace();upd()}
@@ -823,6 +840,7 @@ function route(){
  if(scr==='tales')drawTales();
  if(scr==='challenge'&&!QS)newQuiz();
  if(scr==='passport')upd();
+ if(scr==='ahl')ahDraw();
  window.scrollTo(0,0);
 }
 $('back').onclick=()=>{location.hash=$('back').dataset.to||'home'};
@@ -837,6 +855,66 @@ document.addEventListener('click',e=>{
 $('wq').addEventListener('input',()=>{wl='';drawWords()});
 $('ws').addEventListener('submit',e=>e.preventDefault());
 $('hs').addEventListener('submit',e=>{e.preventDefault();$('wq').value=$('hq').value;wl='';wc='';location.hash='words';drawWords()});
+
+
+/* أهلنا.. أصل الحكاية (قسم أولياء الأمور، تجربة). رابطا النموذجين من هنا فقط */
+const AH_FORM_WORD='https://forms.cloud.microsoft/r/ftWLjjgqnx';   /* كلمة من ذاكرتكم (مؤقت) */
+const AH_FORM_SURVEY='https://forms.cloud.microsoft/r/ftWLjjgqnx'; /* بصمتكم في معجمنا (مؤقت) */
+/* الأمثال: تُضاف هنا فقط من المعلمة، كل مثل: [بداية المثل, تكملته, معناه] */
+const AH_PROV=[];
+const AHI={
+ gen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h11v8H7l-4 3zM10 16h4l4 3v-3h3V8h-4"/></svg>',
+ mem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-5a3 3 0 00-3 3"/></svg>',
+ q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 014.5 1.5c0 1.5-2 2-2 3.5M12 17h.01"/></svg>',
+ task:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+ prov:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 00-2 2v4h4v4l2-4zM20 7h-4a2 2 0 00-2 2v4h4v4l2-4z"/></svg>',
+ bsm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/></svg>'};
+const AHA=[['gen','تحدي جيلين','من يعرف كلمات الأولين أكثر؟'],['mem','كلمة من ذاكرتكم','ساهموا في إثراء معجمنا'],['q','شو معناها؟','اختبروا معرفتكم بالمفردات'],['task','مهمة عائلية','نشاط يجمع أفراد الأسرة'],['prov','من سوالف الأولين','أكمل المثل الشعبي'],['bsm','بصمتكم في معجمنا','شاركونا آراءكم ومقترحاتكم']];
+let AHC='',AHS=null;
+const ahPool=()=>W.filter(x=>x.m&&x.pics&&x.pics.length);
+function ahDraw(){
+ $('ahG').innerHTML=AHA.map(([k,h,p])=>'<button class="aht'+(k===AHC?' on':'')+'" data-ah="'+k+'">'+AHI[k]+'<b>'+h+'</b><small>'+p+'</small></button>').join('');
+ $('ahP').hidden=!AHC;if(AHC)AHF[AHC]();
+}
+/* سؤال: كلمة وصورتها، 4 معانٍ من المنصة نفسها */
+function ahQ(q,head){const opts=shuffle([q,...shuffle(W.filter(x=>x!==q&&x.m&&x.m!==q.m)).slice(0,3)]);
+ return head+'<div class="ahw"><img src="'+esc(q.pics[0])+'" alt=""><div><b>'+esc(q.d)+'</b><p class="src">شو معنى هذي الكلمة؟</p></div></div><div class="opts">'+opts.map(o=>'<button data-aho="'+W.indexOf(o)+'">'+esc(o.m)+'</button>').join('')+'</div><div class="row" id="ahN"></div>'}
+const AHF={
+ q(){if(!AHS||AHS.k!=='q')AHS={k:'q',qs:shuffle(ahPool()).slice(0,10),i:0,ok:0,ans:false};const S=AHS,P2=$('ahP');
+  if(S.i>=S.qs.length){P2.innerHTML='<h3>شو معناها؟</h3><p class="q">النتيجة: '+S.ok+' من '+S.qs.length+'</p><div class="row"><button class="btn" data-ahx="again">جولة جديدة</button></div>';return}
+  P2.innerHTML=ahQ(S.qs[S.i],'<h3>شو معناها؟</h3><div class="qbar"><span>سؤال '+(S.i+1)+' من '+S.qs.length+'</span><span>صح: '+S.ok+'</span></div>')},
+ gen(){if(!AHS||AHS.k!=='gen'){const q=shuffle(ahPool()).slice(0,10);AHS={k:'gen',qs:q,i:0,sc:[0,0],ans:false,st:0}}const S=AHS,P2=$('ahP');
+  const who=['ولي الأمر','الطالب'];
+  if(S.st===0){P2.innerHTML='<h3>تحدي جيلين</h3><div class="how"><b>طريقة اللعب:</b><ol><li>يجاوب ولي الأمر عن 5 أسئلة.</li><li>بعده يجاوب الطالب عن 5 أسئلة ثانية.</li><li>تطلع النتيجة والمقارنة بينكم مباشرة.</li></ol></div><div class="vs"><div><img src="'+CH.yad.img+'" alt=""><p>ولي الأمر</p></div><div><img src="'+CH.ahmed.img+'" alt=""><p>الطالب</p></div></div><div class="row"><button class="btn" data-ahx="start">يلا نبدأ</button></div>';return}
+  if(S.i>=10){const[a,b]=S.sc;const m=a===b?'تعادل! الجيلين يعرفون كلمات الأولين.':(a>b?'فاز ولي الأمر هالمرة، والطالب يتعلم منه.':'فاز الطالب هالمرة، بارك الله فيه.');
+   P2.innerHTML='<h3>النتيجة</h3><div class="vs"><div class="'+(a>=b?'win':'')+'"><img src="'+CH.yad.img+'" alt=""><p>ولي الأمر</p><b>'+a+' / 5</b></div><div class="'+(b>=a?'win':'')+'"><img src="'+CH.ahmed.img+'" alt=""><p>الطالب</p><b>'+b+' / 5</b></div></div><p class="q" style="text-align:center">'+m+'</p><p class="src">الكلمات اللي ما عرفتوها: افتحوا بطاقتها وشوفوا صورتها وحكايتها.</p><div class="row">'+S.qs.filter((x,i)=>S.miss&&S.miss.includes(i)).map(x=>'<button class="btn alt" data-w="'+W.indexOf(x)+'">'+esc(x.d)+'</button>').join('')+'</div><div class="row"><button class="btn" data-ahx="again">تحدي جديد</button></div>';return}
+  const p=S.i<5?0:1;
+  if(S.i===5&&S.st===1){P2.innerHTML='<h3>تحدي جيلين</h3><p class="q" style="text-align:center">خلص دور ولي الأمر ('+S.sc[0]+' من 5).<br>الحين دور الطالب.</p><div class="row" style="justify-content:center"><button class="btn" data-ahx="turn">يلا يا بطل</button></div>';return}
+  P2.innerHTML=ahQ(S.qs[S.i],'<h3>دور '+who[p]+'</h3><div class="qbar"><span>سؤال '+(S.i%5+1)+' من 5</span><span>'+who[0]+': '+S.sc[0]+' · '+who[1]+': '+S.sc[1]+'</span></div>')},
+ mem(){$('ahP').innerHTML='<h3>كلمة من ذاكرتكم</h3><p>تتذكرون كلمة كان يقولها الأهل والأجداد وما صرنا نسمعها اليوم؟ اكتبوها ومعناها في النموذج. المعلمة تراجع كل كلمة قبل نشرها، وتنشر الكلمة بدون اسم صاحبها.</p><div class="regw"><a class="btn reg" href="'+AH_FORM_WORD+'" target="_blank" rel="noopener">أرسل كلمتك</a></div>'},
+ task(){const wk=Math.floor((Date.now()-Date.UTC(2027,0,3))/6048e5);const pool=ahPool();const x=pool[((wk%pool.length)+pool.length)%pool.length];
+  const T=['اجلسوا مع اليد أو اليدّة أو أحد كبار العائلة، واسألوهم عن 3 كلمات كانوا يقولونها وما صرنا نستخدمها اليوم. اكتبوها في «كلمة من ذاكرتكم».','افتحوا «كلمة الأسبوع» تحت، واسألوا كبار العائلة: تعرفون هذي الكلمة؟ وين كنتوا تستخدمونها؟','اختاروا مع أبنائكم 3 كلمات من «معجمنا» وحاولوا تستخدمونها في كلامكم طول الأسبوع.','اطلبوا من كبار العائلة يحكون لكم سالفة من أيام أول فيها كلمة من معجمي.'];
+  const t=T[((wk%T.length)+T.length)%T.length];
+  $('ahP').innerHTML='<h3>مهمة هذا الأسبوع</h3><p>'+t+'</p><p class="src">المهمة تتغير كل أسبوع من نفسها، وتاخذ خمس دقايق.</p><h3 style="margin-top:12px">كلمة الأسبوع</h3><button class="ahw" style="width:100%;font:inherit;text-align:start" data-w="'+W.indexOf(x)+'"><img src="'+esc(x.pics[0])+'" alt=""><div><b>'+esc(x.d)+'</b><p>'+esc(x.m)+'</p></div></button><div class="regw"><a class="btn reg" href="'+AH_FORM_WORD+'" target="_blank" rel="noopener">أرسلوا كلماتكم</a></div>'},
+ prov(){if(!AH_PROV.length){$('ahP').innerHTML='<h3>من سوالف الأولين</h3><div class="wait">قريباً: لعبة إكمال الأمثال الشعبية الإماراتية ومعانيها. نجهّزها بعد مراجعة الأمثال من المعلمة.</div>';return}
+  if(!AHS||AHS.k!=='prov')AHS={k:'prov',qs:shuffle(AH_PROV).slice(0,5),i:0,ok:0,ans:false};const S=AHS;
+  if(S.i>=S.qs.length){$('ahP').innerHTML='<h3>من سوالف الأولين</h3><p class="q">النتيجة: '+S.ok+' من '+S.qs.length+'</p><div class="row"><button class="btn" data-ahx="again">جولة جديدة</button></div>';return}
+  const q=S.qs[S.i],opts=shuffle([q,...shuffle(AH_PROV.filter(x=>x!==q)).slice(0,3)]);
+  $('ahP').innerHTML='<h3>أكمل المثل</h3><p class="q">«'+esc(q[0])+' …»</p><div class="opts">'+opts.map(o=>'<button data-ahp="'+AH_PROV.indexOf(o)+'">'+esc(o[1])+'</button>').join('')+'</div><div class="row" id="ahN"></div>'},
+ bsm(){$('ahP').innerHTML='<h3>بصمتكم في معجمنا</h3><p>رأيكم يهمنا. استبانة قصيرة (دقيقتين) عن المنصة وأثرها على أبنائكم واعتزازهم بلهجتهم وهويتهم.</p><div class="regw"><a class="btn reg" href="'+AH_FORM_SURVEY+'" target="_blank" rel="noopener">شاركونا رأيكم</a></div>'}
+};
+$('ahG').addEventListener('click',e=>{const b=e.target.closest('[data-ah]');if(!b)return;AHC=b.dataset.ah;AHS=null;ahDraw();$('ahP').scrollIntoView({behavior:'smooth',block:'start'})});
+$('ahP').addEventListener('click',e=>{
+ const x=e.target.closest('[data-ahx]');
+ if(x){const a=x.dataset.ahx;if(a==='again')AHS=null;else if(a==='start')AHS.st=1;else if(a==='turn')AHS.st=2;else if(a==='next'){AHS.i++;AHS.ans=false}AHF[AHC]();return}
+ const b=e.target.closest('[data-aho],[data-ahp]');if(!b||!AHS||AHS.ans)return;
+ const S=AHS;let ok,right;
+ if(b.dataset.ahp!=null){const q=S.qs[S.i];ok=AH_PROV[+b.dataset.ahp]===q;right=[...$('ahP').querySelectorAll('[data-ahp]')].find(y=>AH_PROV[+y.dataset.ahp]===q);if(ok)S.ok++}
+ else{const q=S.qs[S.i];ok=W[+b.dataset.aho]===q;right=[...$('ahP').querySelectorAll('[data-aho]')].find(y=>W[+y.dataset.aho]===q);
+  if(S.k==='gen'){if(ok)S.sc[S.i<5?0:1]++;else(S.miss=S.miss||[]).push(S.i)}else if(ok)S.ok++}
+ S.ans=true;b.classList.add(ok?'ok':'no');if(right)right.classList.add('ok');
+ $('ahN').innerHTML='<button class="btn" data-ahx="next">'+(ok?'صح! ':'')+'التالي</button>';
+});
 
 fetch('words.json').then(r=>r.json()).then(d=>{W=d;home();route()}).catch(()=>{$('places').textContent='تعذّر تحميل الكلمات. حدّث الصفحة.'});
 }
